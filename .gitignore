@@ -1,0 +1,4 @@
+.env
+.env.*
+!.env.example
+my_jira_worklogs.xlsx

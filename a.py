@@ -1,12 +1,20 @@
+import os
+from urllib.parse import urlsplit
 import requests
 import datetime
 import pandas as pd
 from base64 import b64encode
 
 # === CONFIGURATION ===
-EMAIL = "pasindu.fernando@ideahub.lk"
-API_TOKEN = ""
-JIRA_DOMAIN = "https://ideahubsupport.atlassian.net"
+EMAIL = os.environ.get("JIRA_EMAIL", "").strip()
+API_TOKEN = os.environ.get("JIRA_API_TOKEN", "").strip()
+JIRA_DOMAIN = os.environ.get("JIRA_DOMAIN", "").strip().rstrip("/")
+if not all((EMAIL, API_TOKEN, JIRA_DOMAIN)):
+    raise SystemExit("Set JIRA_EMAIL, JIRA_API_TOKEN and JIRA_DOMAIN before running.")
+site = urlsplit(JIRA_DOMAIN)
+if (site.scheme != "https" or not site.hostname or site.username is not None
+        or site.path or site.query or site.fragment):
+    raise SystemExit("JIRA_DOMAIN must be the HTTPS base URL of your Jira site.")
 
 # === DATE RANGE ===
 today = datetime.date.today()
